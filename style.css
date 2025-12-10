@@ -1,0 +1,544 @@
+:root {
+	--bg-gradient: radial-gradient(circle at top, #020617, #020617 60%);
+	--card-bg: rgba(15, 23, 42, 0.98);
+	--accent: #38bdf8;
+	--accent-soft: rgba(56, 189, 248, 0.25);
+	--fuel-color: #facc15;
+	--mineral-color: #a3e635;
+	--text-main: #e5e7eb;
+	--text-muted: #9ca3af;
+	--danger: #f87171;
+	--border-soft: rgba(148, 163, 184, 0.4);
+	--shadow-soft: 0 14px 28px rgba(15, 23, 42, 0.9);
+	--radius-lg: 1.5rem;
+	--radius-sm: 999px;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	min-height: 100vh;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+		sans-serif;
+	background: var(--bg-gradient);
+	color: var(--text-main);
+	display: flex;
+	align-items: stretch;
+	justify-content: center;
+	padding: 10px;
+}
+
+.app {
+	width: 100%;
+	max-width: 480px; /* mobile first */
+	background: linear-gradient(
+			145deg,
+			rgba(56, 189, 248, 0.08),
+			transparent 40%,
+			rgba(244, 63, 94, 0.05)
+		),
+		var(--card-bg);
+	border-radius: 1.5rem;
+	border: 1px solid rgba(148, 163, 184, 0.5);
+	box-shadow: var(--shadow-soft);
+	padding: 14px 12px 16px;
+	position: relative;
+	overflow: hidden;
+}
+
+/* Effetto "stelle" di sfondo */
+.app::before,
+.app::after {
+	content: "";
+	position: absolute;
+	inset: -40%;
+	background-image: radial-gradient(
+		circle at center,
+		rgba(148, 163, 184, 0.35) 0,
+		transparent 55%
+	);
+	opacity: 0.05;
+	mix-blend-mode: screen;
+	pointer-events: none;
+}
+
+.app::after {
+	background-image: radial-gradient(
+		circle at center,
+		rgba(56, 189, 248, 0.6) 0,
+		transparent 60%
+	);
+	transform: translate3d(20%, -20%, 0);
+}
+
+.app-inner {
+	position: relative;
+	z-index: 1;
+}
+
+/* HEADER – mobile first */
+
+header {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 0 2em;
+	margin: 0.5em 0 2em 0;
+}
+
+.title-block {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+h1 {
+	font-size: 1.1rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-weight: 700;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25rem;
+}
+
+h1 span {
+	font-size: 0.7rem;
+	font-weight: 500;
+	text-transform: none;
+	color: var(--text-muted);
+}
+
+.tagline {
+	font-size: 0.75rem;
+	color: var(--text-muted);
+}
+
+.badge {
+	padding: 4px 8px;
+	border-radius: 999px;
+	font-size: 0.65rem;
+	border: 1px solid var(--accent-soft);
+	background: radial-gradient(circle at top left, #0f172a, #020617);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.badge-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 999px;
+	background: var(--accent);
+	box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+}
+
+/* ADD PLAYER – mobile */
+
+.add-player {
+	margin-bottom: 2em;
+	padding: 0 2em;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.add-player input {
+	width: 100%;
+	border-radius: var(--radius-sm);
+	padding: 8px 11px;
+	border: 1px solid var(--border-soft);
+	background: rgba(15, 23, 42, 0.9);
+	color: var(--text-main);
+	font-size: 0.9rem;
+	outline: none;
+	transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.add-player input::placeholder {
+	color: var(--text-muted);
+}
+
+.add-player input:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 0.2px rgba(56, 189, 248, 0.4);
+	background: rgba(15, 23, 42, 1);
+}
+
+.btn-primary {
+	width: 100%;
+	border-radius: var(--radius-sm);
+	border: 0;
+	padding: 9px 16px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	cursor: pointer;
+	background: linear-gradient(130deg, #38bdf8, #4ade80);
+	color: #020617;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+.btn-primary:active {
+	transform: translateY(1px) scale(0.99);
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.9);
+	filter: brightness(0.95);
+}
+
+.btn-primary span {
+	font-size: 1rem;
+	line-height: 1;
+}
+
+/* CAROUSEL – swipe, senza frecce */
+
+.carousel {
+	display: block;
+	padding: 10px 6px 8px;
+	border-radius: 1.25rem;
+	background: radial-gradient(
+		circle at top,
+		rgba(15, 23, 42, 1),
+		rgba(2, 6, 23, 0.98)
+	);
+	position: relative;
+	overflow: hidden;
+	touch-action: pan-y; /* swipe orizzontale migliore */
+}
+
+.carousel::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(
+		circle at top center,
+		rgba(56, 189, 248, 0.16),
+		transparent 55%
+	);
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+/* Card giocatore */
+
+.player-card {
+	position: relative;
+	z-index: 1;
+	border-radius: 1.25rem;
+	padding: 10px 10px 12px;
+	background: linear-gradient(
+		145deg,
+		rgba(15, 23, 42, 0.99),
+		rgba(15, 23, 42, 0.95)
+	);
+	box-shadow: 0 10px 22px rgba(15, 23, 42, 0.8);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 140px;
+}
+
+.player-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 4px;
+}
+
+.player-name {
+	width: 100%;
+	padding: 0.2em 0;
+	font-size: 2rem;
+	font-weight: 700;
+	text-align: center;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.player-index {
+	width: 30px;
+	font-size: 0.7rem;
+	color: var(--text-muted);
+}
+
+.no-players {
+	font-size: 0.85rem;
+	color: var(--text-muted);
+	text-align: center;
+	margin: auto;
+}
+
+/* RESOURCES – mobile first */
+
+.resources {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 8px;
+	margin-top: 2px;
+}
+
+.resource {
+	border-radius: 1rem;
+	border: 1px solid rgba(148, 163, 184, 0.5);
+	padding: 10px 10px 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.8em;
+	backdrop-filter: blur(10px);
+	background: radial-gradient(
+			circle at top left,
+			rgba(15, 23, 42, 1),
+			rgba(15, 23, 42, 0.96)
+		),
+		rgba(15, 23, 42, 0.96);
+}
+
+.resource.fuel {
+	border-color: rgba(163, 230, 99, 0.6);
+	box-shadow: 0 0 16px rgba(250, 204, 21, 0.16);
+}
+
+.resource.minerals {
+
+	border-color: rgba(250, 204, 21, 0.6);
+	box-shadow: 0 0 16px rgba(163, 230, 99, 0.18);
+}
+
+.image-container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.image-container img {
+	width: 125px;
+	height: 125px;
+	object-fit: contain;
+}
+
+.resource-name {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	font-weight: 600;
+	color: var(--text-muted);
+	text-align: center;
+	margin-top: 0.3em;
+}
+
+/* contenitore riga [-]  VALUE  [+] */
+.resource-value-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+}
+
+/* stepper = barra con bottoni e valore centrale */
+.stepper {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.9em;
+	padding: 0.35em 0.9em;
+	background: rgba(15, 23, 42, 0.98);
+
+}
+
+/* NUMERO – grande e verde */
+
+.resource-value-mine{
+    display: flex;
+	align-items: center;
+	justify-content: center;
+    min-width: 3ch;
+	text-align: center;
+	font-size: 3rem;
+	font-weight: 700;
+    color: #d8e800;
+}
+.resource-value-goccia{
+    display: flex;
+	align-items: center;
+	justify-content: center;
+    min-width: 3ch;
+	text-align: center;
+	font-size: 3rem;
+	font-weight: 700;
+    color: #22c55e; /* verde acceso */
+}
+
+/* pulsanti grossi, ben separati */
+.stepper button {
+    display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+	font-size: 2rem;
+	font-weight: 800;
+	line-height: 1;
+	transition: background 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+}
+
+/* MENO = rosso */
+.stepper button.btn-minus {
+    display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-bottom: 3px;
+    width:50px;
+    height:50px;
+	background: rgba(127, 29, 29, 0.95);
+	color: #fecaca;
+	box-shadow: 0 0 12px rgba(248, 113, 113, 0.5);
+}
+
+/* PIÙ = verde/azzurro */
+.stepper button.btn-plus {
+display:flex;
+justify-content:center;
+align-items:center;
+width:50px;
+height:50px;
+	background: #0f766e;
+	color: #ecfeff;
+	box-shadow: 0 0 12px rgba(45, 212, 191, 0.7);
+}
+
+.stepper button:active {
+	transform: translateY(1px) scale(0.97);
+	box-shadow: none;
+}
+
+.player-actions {
+	display: flex;
+	justify-content: center;
+	align-items:center;
+	margin-left: 1em;
+}
+
+.btn-danger {
+    border-radius: 35%;
+    width:40px;
+    height:40px;
+	border: 1px solid rgba(248, 113, 113, 0.8);
+	padding:0.2em;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	background: rgba(127, 29, 29, 0.95);
+	color: #fecaca;
+	transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+.btn-danger:active {
+	transform: translateY(1px) scale(0.98);
+	box-shadow: 0 0 6px rgba(127, 29, 29, 0.9);
+	filter: brightness(0.95);
+}
+
+.btn-danger-disabled {
+	opacity: 0.4;
+	cursor: default;
+	box-shadow: none;
+}
+
+
+/* INDICATORI GIOCATORI */
+
+.player-indicators {
+	margin-top: 8px;
+	display: flex;
+	justify-content: center;
+	gap: 5px;
+	flex-wrap: wrap;
+}
+
+.indicator {
+	min-width: 18px;
+	padding: 2px 6px;
+	border-radius: 999px;
+	font-size: 0.7rem;
+	text-align: center;
+	border: 1px solid rgba(148, 163, 184, 0.5);
+	color: var(--text-muted);
+	background: rgba(15, 23, 42, 0.95);
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+		transform 0.1s ease;
+}
+
+.indicator.active {
+	background: rgba(56, 189, 248, 0.18);
+	border-color: var(--accent);
+	color: var(--accent);
+	transform: translateY(-1px);
+}
+
+/* --- VERSIONE TABLET / DESKTOP (>= 640px) --- */
+
+@media (min-width: 640px) {
+	body {
+		padding: 20px;
+	}
+
+	.app {
+		max-width: 900px;
+		padding: 20px 18px 22px;
+		border-radius: 2rem;
+	}
+
+	header {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 16px;
+	}
+
+	h1 {
+		font-size: 1.4rem;
+	}
+
+	.tagline {
+		font-size: 0.8rem;
+	}
+
+	.add-player {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.btn-primary {
+		width: auto;
+	}
+
+	.carousel {
+		padding: 14px 10px 10px;
+		border-radius: 1.75rem;
+	}
+
+	.player-card {
+		padding: 14px 16px 16px;
+		border-radius: 1.5rem;
+	}
+
+	.resources {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+}

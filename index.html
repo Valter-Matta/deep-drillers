@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <title>Deep Drillers - Counter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+    <div class="app-inner">
+        <header>
+            <div class="title-block">
+                <h1>
+                    DEEP DRILLERS
+                    <span>Score Tracker</span>
+                </h1>
+                <div class="tagline">
+                    Gestisci carburante &amp; minerali per ogni driller.
+                </div>
+            </div>
+            <div class="badge">
+                <div class="badge-dot"></div>
+                <span>Modalità tavolo da gioco</span>
+            </div>
+        </header>
+
+        <div class="add-player">
+            <input
+                    type="text"
+                    id="playerNameInput"
+                    placeholder="Nome giocatore"
+            />
+            <button class="btn-primary" id="addPlayerBtn">
+                <span>+</span>
+                Aggiungi giocatore
+            </button>
+        </div>
+
+        <!-- Carosello: swipe sinistra/destra per cambiare giocatore -->
+        <div class="carousel" id="carousel">
+            <div class="player-card" id="playerCard">
+                <div class="player-header">
+                    <!-- 🔴 Bottone elimina giocatore corrente -->
+                    <div class="player-actions">
+                        <button class="btn-danger" id="deletePlayerBtn">
+                            X
+                        </button>
+                    </div>
+                    <div class="player-name" id="playerNameDisplay">
+                        Nessun giocatore
+                    </div>
+                    <div class="player-index" id="playerIndexDisplay">0 / 0</div>
+                </div>
+
+                <div class="resources" id="resourcesSection">
+
+                    <!-- Fuel -->
+                    <div class="resource fuel">
+                        <div class="image-container">
+                            <img src="svg/goccia1.png" alt="Carburante" />
+                            <div class="resource-name">Carburante</div>
+                        </div>
+
+                        <div class="resource-value-container">
+                            <div class="stepper">
+                                <button
+                                        class="btn-minus"
+                                        data-type="fuel"
+                                        data-op="dec"
+                                        type="button"
+                                >
+                                    -
+                                </button>
+
+                                <div class="resource-value-goccia" id="fuelValue">0</div>
+
+                                <button
+                                        class="btn-plus"
+                                        data-type="fuel"
+                                        data-op="inc"
+                                        type="button"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Minerals -->
+                    <div class="resource minerals">
+                        <div class="image-container">
+                            <img src="svg/mine.png" alt="Minerali" />
+                            <div class="resource-name">Minerali</div>
+                        </div>
+
+                        <div class="resource-value-container">
+                            <div class="stepper">
+                                <button
+                                        class="btn-minus"
+                                        data-type="minerals"
+                                        data-op="dec"
+                                        type="button"
+                                >
+                                    -
+                                </button>
+
+                                <div class="resource-value-mine" id="mineralsValue">0</div>
+
+                                <button
+                                        class="btn-plus"
+                                        data-type="minerals"
+                                        data-op="inc"
+                                        type="button"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="no-players" id="noPlayersMessage" style="display: none">
+                    Nessun giocatore ancora aggiunto. Inserisci un nome sopra e premi
+                    <strong>Aggiungi giocatore</strong>.
+                </div>
+            </div>
+        </div>
+
+        <div class="player-indicators" id="playerIndicators"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
